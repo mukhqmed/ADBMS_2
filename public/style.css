@@ -1,0 +1,241 @@
+/* ── Reset & Tokens ─────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0f1117;
+  --surface:   #1a1d27;
+  --surface2:  #22263a;
+  --border:    #2e3350;
+  --accent:    #4f7eff;
+  --accent-h:  #3b68f5;
+  --danger:    #ff4f6a;
+  --danger-h:  #e0354f;
+  --success:   #29c48e;
+  --text:      #e8eaf6;
+  --muted:     #7b82a6;
+  --radius:    12px;
+  --shadow:    0 4px 24px rgba(0,0,0,.45);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────── */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(8px);
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-icon { font-size: 1.5rem; }
+.brand h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -.3px; }
+
+/* Status badge */
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  font-size: .8rem;
+  font-weight: 600;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  transition: all .3s;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+.status-badge.ok   .dot { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.status-badge.err  .dot { background: var(--danger);  box-shadow: 0 0 6px var(--danger);  }
+.status-badge.checking .dot { animation: pulse 1.2s infinite; }
+
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: .3; }
+}
+
+/* ── Main Layout ─────────────────────────────────── */
+.main {
+  max-width: 960px;
+  margin: 32px auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ── Cards ───────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.card h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+/* ── Form ────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.req { color: var(--accent); }
+
+input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: var(--text);
+  font-size: .9rem;
+  outline: none;
+  transition: border-color .2s;
+}
+input::placeholder { color: var(--muted); }
+input:focus { border-color: var(--accent); }
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+.form-msg {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: .875rem;
+}
+.form-msg.success { background: rgba(41,196,142,.12); color: var(--success); border: 1px solid rgba(41,196,142,.25); }
+.form-msg.error   { background: rgba(255,79,106,.12);  color: var(--danger);  border: 1px solid rgba(255,79,106,.25);  }
+
+/* ── Buttons ─────────────────────────────────────── */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-h); transform: translateY(-1px); }
+.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn-outline:hover { background: rgba(79,126,255,.08); }
+.btn-ghost { background: var(--surface2); color: var(--muted); }
+.btn-ghost:hover { color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-danger:hover { background: var(--danger-h); }
+.btn-edit { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+.btn-edit:hover { border-color: var(--accent); color: var(--accent); }
+.btn-sm { padding: 6px 12px; font-size: .78rem; }
+.hidden { display: none !important; }
+
+/* ── List Header ─────────────────────────────────── */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.list-header h2 { margin: 0; }
+
+/* ── Product Grid ────────────────────────────────── */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+.empty-msg {
+  color: var(--muted);
+  font-size: .9rem;
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 32px 0;
+}
+
+/* Product Card */
+.product-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .2s, transform .2s;
+}
+.product-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+.pc-id {
+  font-size: .72rem;
+  color: var(--accent);
+  font-weight: 700;
+  font-family: monospace;
+  letter-spacing: .5px;
+}
+.pc-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.pc-desc {
+  font-size: .83rem;
+  color: var(--muted);
+  line-height: 1.4;
+  flex: 1;
+}
+.pc-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--success);
+}
+.pc-date {
+  font-size: .72rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.pc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: 1; }
+  .brand h1 { font-size: 1rem; }
+}
