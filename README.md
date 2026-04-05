@@ -10,25 +10,25 @@ A browser-based CRUD inventory application built with **Node.js**, **Express**, 
 ## 🖼️ Screenshots
 
 ### Main Interface — Add Product Form
-![Add Product Form](screenshots/01-add-product-form.png)
+![Add Product Form](screenshots/01-add-product-form.jpg)
 *The home page with the product entry form and Redis connection status badge.*
 
 ---
 
 ### Product List — Cards View
-![Product List](screenshots/02-product-list.png)
+![Product List](screenshots/02-product-list.jpg)
 *All stored products displayed as cards with Edit and Delete controls.*
 
 ---
 
 ### Edit Mode
-![Edit Mode](screenshots/03-edit-mode.png)
+![Edit Mode](screenshots/03-edit-mode.jpg)
 *Editing an existing product — the form pre-fills with the current values.*
 
 ---
 
 ### Redis CLI — Key Inspection
-![Redis CLI](screenshots/04-redis-cli.png)
+![Redis CLI](screenshots/04-redis-cli.jpg)
 *Redis CLI showing stored keys using the `student-app:item:*` prefix pattern.*
 
 ---
